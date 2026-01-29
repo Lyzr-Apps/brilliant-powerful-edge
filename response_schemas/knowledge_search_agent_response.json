@@ -1,0 +1,54 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "697b4b36c03792e039e5d114",
+  "agent_purpose": "research",
+  "description": "Returns answers to user queries based on PDF document knowledge base with source citations and confidence scores",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        "any"
+      ],
+      "confidence": "number",
+      "has_answer": "boolean",
+      "context_maintained": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "answer": "No relevant information regarding key features was found in the available documentation. Please provide additional context or specify the document if possible.",
+      "sources": [],
+      "confidence": 0.0,
+      "has_answer": false,
+      "context_maintained": true
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-08T13:27:41Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T11:58:42.672169",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "answer": "No relevant information regarding key features was found in the available documentation. Please provide additional context or specify the document if possible.",
+      "sources": [],
+      "confidence": 0.0,
+      "has_answer": false,
+      "context_maintained": true
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-08T13:27:41Z"
+    }
+  },
+  "test_passed": true
+}

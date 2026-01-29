@@ -1,0 +1,80 @@
+{
+  "workflow_name": "Knowledge Search Agent Workflow",
+  "workflow_type": "single_agent",
+  "description": "Single agent workflow for searching PDF documents and answering queries with source citations",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      }
+    },
+    {
+      "id": "knowledge_search_agent",
+      "type": "Agent",
+      "label": "Knowledge Search Agent",
+      "nodeCategory": "agent",
+      "agent_id": "697b4b36c03792e039e5d114",
+      "agent_name": "Knowledge Search Agent",
+      "has_knowledge_base": true,
+      "rag_id": "697b4b27115a3970d1743bd7",
+      "rag_name": "knowledgesearchkbru1x",
+      "position": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Answer with Citations",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input",
+      "target": "knowledge_search_agent"
+    },
+    {
+      "source": "knowledge_search_agent",
+      "target": "response_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "697b4b36c03792e039e5d114",
+      "name": "Knowledge Search Agent",
+      "type": "single",
+      "description": "Searches uploaded PDF documents to answer user queries accurately, provides contextual answers with source citations, maintains conversation context for follow-up questions",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "697b4b27115a3970d1743bd7",
+      "rag_name": "knowledgesearchkbru1x",
+      "kb_name": "Knowledge Search KB",
+      "response_schema": "response_schemas/knowledge_search_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "697b4b27115a3970d1743bd7",
+      "rag_name": "knowledgesearchkbru1x",
+      "kb_name": "Knowledge Search KB",
+      "description": "Knowledge base for PDF document search and retrieval to answer user queries with accurate contextual information and source citations",
+      "used_by_agents": ["697b4b36c03792e039e5d114"]
+    }
+  ],
+  "trigger": "Search button or Enter key on Chat Interface",
+  "created_at": "2026-01-29T00:00:00Z"
+}
